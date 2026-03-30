@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - Inventory System{% endblock %}
+{% block page_title %}Business Analytics{% endblock %}
+
+{% block content %}
+<div class="reports-container">
+    <div class="report-section card">
+        <h3><i class="fas fa-calendar-day"></i> Recent Daily Revenue</h3>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Transactions</th>
+                        <th>Total Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sale in daily_sales %}
+                    <tr>
+                        <td>{{ sale.sale_date }}</td>
+                        <td>{{ sale.transaction_count }}</td>
+                        <td><strong>E{{ "%.2f"|format(sale.total_revenue) }}</strong></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3" class="text-center">No sales recorded yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="report-row">
+        <div class="report-section card">
+            <h3><i class="fas fa-trophy"></i> Best Selling Products</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Qty Sold</th>
+                        <th>Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in best_sellers %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.total_qty }}</td>
+                        <td>E{{ "%.2f"|format(item.total_revenue) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="report-section card">
+            <h3><i class="fas fa-chart-pie"></i> Revenue by Category</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cat in category_sales %}
+                    <tr>
+                        <td>{{ cat.category }}</td>
+                        <td>E{{ "%.2f"|format(cat.total_revenue) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+.reports-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+.report-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+}
+.card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+.card h3 { margin-bottom: 1.5rem; color: var(--primary-color); border-bottom: 2px solid var(--bg-color); padding-bottom: 15px; }
+
+@media (max-width: 992px) {
+    .report-row { grid-template-columns: 1fr; }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,8 @@
+flask
+werkzeug
+python-dotenv
+gunicorn
+waitress
+flask-wtf
+pytest
+pytest-flask

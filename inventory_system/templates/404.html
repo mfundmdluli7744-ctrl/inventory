@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}404 - Page Not Found{% endblock %}
+{% block page_title %}Page Not Found{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="card text-center">
+        <div class="error-emoji">😕</div>
+        <h2>Oops! We can't find that page.</h2>
+        <p>The page you're looking for might have been moved, deleted, or never existed.</p>
+        <div class="error-actions">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary"><i class="fas fa-home"></i> Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<style>
+.error-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 5rem;
+}
+.error-emoji {
+    font-size: 5rem;
+    margin-bottom: 2rem;
+}
+.text-center { text-align: center; }
+.error-actions { margin-top: 3rem; }
+</style>
+{% endblock %}
